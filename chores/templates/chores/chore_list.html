@@ -3,32 +3,32 @@
 {% block title %}Chores{% endblock %}
 
 {% block content %}
-<h1>Chores</h1>
-<nav aria-label="Chore filters">
-    <a href="?status=pending">Pending</a>
-    <a href="?status=completed">Completed</a>
-    <a href="?status=all">All</a>
+<div class="page-heading">
+    <div><div class="eyebrow">The family rhythm</div><h1>Small tasks, shared well.</h1><p class="intro">Keep the home moving without keeping score in your head.</p></div>
+    <a class="button" href="{% url 'chores:create' %}">+ Add a chore</a>
+</div>
+<nav class="toolbar" aria-label="Chore filters">
+    <a class="filter {% if status == 'pending' %}active{% endif %}" href="?status=pending">To do</a>
+    <a class="filter {% if status == 'completed' %}active{% endif %}" href="?status=completed">Done</a>
+    <a class="filter {% if status == 'all' %}active{% endif %}" href="?status=all">Everything</a>
 </nav>
 {% if chores %}
-<ul>
+<ul class="chore-grid">
     {% for chore in chores %}
-    <li>
-        <strong>{{ chore.title }}</strong>
-        {% if chore.description %}<p>{{ chore.description }}</p>{% endif %}
-        <span>Status: {% if chore.is_completed %}Completed{% else %}Pending{% endif %}</span>
-        <span>Assignee: {{ chore.assignee|default:'Anyone' }}</span>
-        <span>Due: {{ chore.due_date|default:'No due date' }}</span>
-        <span>Points: {{ chore.points }}</span>
+    <li class="chore-card {% if chore.is_completed %}completed{% endif %}">
+        <h2 class="chore-title">{{ chore.title }}</h2>
+        {% if chore.description %}<p class="chore-description">{{ chore.description }}</p>{% endif %}
+        <div class="chore-meta"><span class="status-chip">{% if chore.is_completed %}Done{% else %}To do{% endif %}</span><span class="meta-chip">{{ chore.assignee|default:'Anyone' }}</span><span class="meta-chip">{{ chore.points }} pts</span><span class="meta-chip">Due {{ chore.due_date|default:'someday' }}</span></div>
         {% if not chore.is_completed %}
-        <form method="post" action="{% url 'chores:complete' chore.pk %}">
+        <form class="complete-form" method="post" action="{% url 'chores:complete' chore.pk %}">
             {% csrf_token %}
-            <button type="submit">Mark complete</button>
+            <button class="button" type="submit">Mark complete</button>
         </form>
         {% endif %}
     </li>
     {% endfor %}
 </ul>
 {% else %}
-<p>No chores found.</p>
+<div class="empty-state"><h2>Nothing on the list.</h2><p>No chores found here. Add one when the next task appears.</p><a class="button" href="{% url 'chores:create' %}">Add a chore</a></div>
 {% endif %}
 {% endblock %}

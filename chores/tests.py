@@ -224,6 +224,22 @@ class ChoreViewTests(TestCase):
 		self.assertEqual(response.status_code, 302)
 		self.assertIn('/accounts/login/', response.url)
 
+	def test_invite_page_creates_household_when_parent_has_not_set_one_up(self):
+		self.client.force_login(self.user)
+
+		response = self.client.get(reverse('chores:invite'))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertTrue(self.user.owned_household.memberships.filter(user=self.user).exists())
+
+	def test_rotate_assignments_does_not_return_not_found_without_household(self):
+		self.client.force_login(self.user)
+
+		response = self.client.post(reverse('chores:rotate'))
+
+		self.assertRedirects(response, reverse('chores:list'))
+		self.assertTrue(self.user.owned_household.memberships.filter(user=self.user).exists())
+
 	def test_unassigned_chore_can_be_completed_by_any_authenticated_user(self):
 		chore = Chore.objects.create(title='Clean porch')
 		self.client.force_login(self.other_user)

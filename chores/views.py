@@ -54,20 +54,13 @@ def chore_complete(request, pk):
 
 @login_required
 def household_setup(request):
-	household, _ = Household.objects.get_or_create(
-		owner=request.user,
-		defaults={'name': f"{request.user.username}'s household"},
-	)
-	HouseholdMembership.objects.get_or_create(
-		household=household, user=request.user,
-		defaults={'role': HouseholdMembership.Role.PARENT},
-	)
+	household = get_or_create_user_household(request.user)
 	return redirect('chores:list')
 
 
 @login_required
 def invite_create(request):
-	household = get_object_or_404(Household, owner=request.user)
+	household = get_or_create_user_household(request.user)
 	if request.method == 'POST':
 		invite_member(household, request.POST.get('email', '').strip())
 		return redirect('chores:list')
@@ -83,7 +76,7 @@ def invitation_accept(request, token):
 
 @login_required
 def rotate_chore_assignments(request):
-	household = get_object_or_404(Household, owner=request.user)
+	household = get_or_create_user_household(request.user)
 	if request.method == 'POST':
 		rotate_assignments(household)
 	return redirect('chores:list')
@@ -114,3 +107,16 @@ def signup(request):
 
 def google_login(request):
 	return render(request, 'registration/google_login.html')
+
+
+def get_or_create_user_household(user):
+	household, _ = Household.objects.get_or_create(
+		owner=user,
+		defaults={'name': f"{user.username}'s household"},
+	)
+	HouseholdMembership.objects.get_or_create(
+		household=household,
+		user=user,
+		defaults={'role': HouseholdMembership.Role.PARENT},
+	)
+	return household

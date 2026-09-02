@@ -1,8 +1,8 @@
 {% extends 'chores/base.html' %}
 {% block title %}Progress{% endblock %}
 {% block content %}
-<h1>Your progress</h1>
-<h2>Badges</h2>
+<div class="eyebrow">A little momentum</div><h1>Your progress</h1><p class="intro">The work you finish becomes a visible history of care.</p>
+<div class="progress-layout"><section class="progress-panel"><h2>Badges</h2>
 {% if badges %}
 <ul>{% for user_badge in badges %}<li>{{ user_badge.badge.name }}: {{ user_badge.badge.description }}</li>{% endfor %}</ul>
 {% else %}<p>No badges yet.</p>{% endif %}
@@ -13,5 +13,5 @@
 <h2>Notifications</h2>
 {% if notifications %}
 <ul>{% for notification in notifications %}<li>{{ notification.message }}</li>{% endfor %}</ul>
-{% else %}<p>No notifications.</p>{% endif %}
+{% else %}<p>No notifications.</p>{% endif %}</section></div>
 {% endblock %}

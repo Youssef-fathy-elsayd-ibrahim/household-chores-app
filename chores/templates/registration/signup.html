@@ -1,11 +1,12 @@
 {% extends 'chores/base.html' %}
 {% block title %}Create account{% endblock %}
 {% block content %}
-<h1>Create account</h1>
+<div class="form-panel"><div class="eyebrow">Start together</div><h1>Create account</h1><p class="intro">Set up a home base for the things your family shares.</p>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Create account</button>
 </form>
 <a href="{% url 'login' %}">Sign in</a>
+</div>
 {% endblock %}

@@ -3,10 +3,12 @@
 {% block title %}Add chore{% endblock %}
 
 {% block content %}
-<h1>Add chore</h1>
+<div class="form-panel">
+<div class="eyebrow">Make it visible</div><h1>Add a chore</h1><p class="intro">Give the next helpful thing a name, a rhythm, and a little credit.</p>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Save chore</button>
+    <button class="button" type="submit">Save chore</button>
 </form>
+</div>
 {% endblock %}
