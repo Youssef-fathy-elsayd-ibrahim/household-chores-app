@@ -1,0 +1,34 @@
+{% extends 'chores/base.html' %}
+
+{% block title %}Chores{% endblock %}
+
+{% block content %}
+<h1>Chores</h1>
+<nav aria-label="Chore filters">
+    <a href="?status=pending">Pending</a>
+    <a href="?status=completed">Completed</a>
+    <a href="?status=all">All</a>
+</nav>
+{% if chores %}
+<ul>
+    {% for chore in chores %}
+    <li>
+        <strong>{{ chore.title }}</strong>
+        {% if chore.description %}<p>{{ chore.description }}</p>{% endif %}
+        <span>Status: {% if chore.is_completed %}Completed{% else %}Pending{% endif %}</span>
+        <span>Assignee: {{ chore.assignee|default:'Anyone' }}</span>
+        <span>Due: {{ chore.due_date|default:'No due date' }}</span>
+        <span>Points: {{ chore.points }}</span>
+        {% if not chore.is_completed %}
+        <form method="post" action="{% url 'chores:complete' chore.pk %}">
+            {% csrf_token %}
+            <button type="submit">Mark complete</button>
+        </form>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No chores found.</p>
+{% endif %}
+{% endblock %}

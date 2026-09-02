@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Household chores{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <a href="{% url 'chores:list' %}">Household chores</a>
+        <a href="{% url 'chores:create' %}">Add chore</a>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

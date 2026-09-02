@@ -1,0 +1,12 @@
+{% extends 'chores/base.html' %}
+
+{% block title %}Add chore{% endblock %}
+
+{% block content %}
+<h1>Add chore</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save chore</button>
+</form>
+{% endblock %}
