@@ -1,6 +1,15 @@
 from django.contrib import admin
 
-from .models import Chore
+from .models import (
+	Badge,
+	Chore,
+	ChoreCompletion,
+	Household,
+	HouseholdInvitation,
+	HouseholdMembership,
+	Notification,
+	UserBadge,
+)
 
 
 @admin.register(Chore)
@@ -13,3 +22,7 @@ class ChoreAdmin(admin.ModelAdmin):
 		('Schedule', {'fields': ('due_date', 'recurrence')}),
 		('Progress', {'fields': ('is_completed', 'completed_at', 'points')}),
 	)
+
+
+admin.site.register((Household, HouseholdMembership, HouseholdInvitation))
+admin.site.register((ChoreCompletion, Notification, Badge, UserBadge))

@@ -9,6 +9,17 @@
     <header>
         <a href="{% url 'chores:list' %}">Household chores</a>
         <a href="{% url 'chores:create' %}">Add chore</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'chores:invite' %}">Invite family member</a>
+        <a href="{% url 'chores:progress' %}">Progress</a>
+        <form method="post" action="{% url 'chores:rotate' %}">
+            {% csrf_token %}
+            <button type="submit">Rotate assignments</button>
+        </form>
+        {% else %}
+        <a href="{% url 'login' %}">Sign in</a>
+        <a href="{% url 'chores:signup' %}">Create account</a>
+        {% endif %}
     </header>
     <main>
         {% block content %}{% endblock %}

@@ -53,13 +53,13 @@
 
 ## Later backlog
 
-- [ ] Add parent and child household roles.
-- [ ] Add email/password and Google sign-in.
-- [ ] Add household invitations by email and invite link.
-- [ ] Add manual assignment and automatic chore rotation.
-- [ ] Add recurring chore instance generation.
-- [ ] Add email and in-app reminders.
-- [ ] Add automatic badges and progress history.
+- [x] Add parent and child household roles.
+- [ ] Add email/password and Google sign-in. Email/password is implemented; Google OAuth needs provider credentials and configuration.
+- [x] Add household invitations by email and invite link.
+- [x] Add manual assignment and automatic chore rotation.
+- [x] Add recurring chore instance generation.
+- [x] Add email and in-app reminders.
+- [x] Add automatic badges and progress history.
 
 
 

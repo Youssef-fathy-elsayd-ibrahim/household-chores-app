@@ -1,0 +1,11 @@
+{% extends 'chores/base.html' %}
+{% block title %}Invite family member{% endblock %}
+{% block content %}
+<h1>Invite family member</h1>
+<form method="post">
+    {% csrf_token %}
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" required>
+    <button type="submit">Send invitation</button>
+</form>
+{% endblock %}

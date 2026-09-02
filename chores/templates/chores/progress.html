@@ -1,0 +1,17 @@
+{% extends 'chores/base.html' %}
+{% block title %}Progress{% endblock %}
+{% block content %}
+<h1>Your progress</h1>
+<h2>Badges</h2>
+{% if badges %}
+<ul>{% for user_badge in badges %}<li>{{ user_badge.badge.name }}: {{ user_badge.badge.description }}</li>{% endfor %}</ul>
+{% else %}<p>No badges yet.</p>{% endif %}
+<h2>Completion history</h2>
+{% if completed_chores %}
+<ul>{% for completion in completed_chores %}<li>{{ completion.chore.title }}: {{ completion.points_awarded }} points on {{ completion.completed_at }}</li>{% endfor %}</ul>
+{% else %}<p>No completed chores yet.</p>{% endif %}
+<h2>Notifications</h2>
+{% if notifications %}
+<ul>{% for notification in notifications %}<li>{{ notification.message }}</li>{% endfor %}</ul>
+{% else %}<p>No notifications.</p>{% endif %}
+{% endblock %}
