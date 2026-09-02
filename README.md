@@ -1,3 +1,6 @@
+## Disclaimer
+- This project was intentionally created using AI development tools rather than being coded entirely by hand. GitHub Copilot and ChatGPT were used to assist with project planning, code generation, implementation, and testing as part of the AI Dev Tools Zoomcamp coursework.
+
 # Household Chores App
 
 A Django web app for managing shared household chores among family members.
