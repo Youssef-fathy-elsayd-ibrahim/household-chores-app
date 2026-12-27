@@ -1,9 +1,21 @@
-## Disclaimer
-- This project was intentionally created using AI development tools rather than being coded entirely by hand. GitHub Copilot and ChatGPT were used to assist with project planning, code generation, implementation, and testing as part of the AI Dev Tools Zoomcamp coursework.
+<h1 align="center">
+  Household Chores App
+</h1>
 
-# Household Chores App
+<p align="center">
+  <img
+    src="assets/images/Household_chores.png"
+    alt="Egyptian E-commerce Product Intelligence Collector - Project Cover"
+    width="700"
+  />
+</p>
+
 
 A Django web app for managing shared household chores among family members.
+
+
+## Disclaimer
+- This project was intentionally created using AI development tools rather than being coded entirely by hand. GitHub Copilot and ChatGPT were used to assist with project planning, code generation, implementation, and testing as part of the AI Dev Tools Zoomcamp coursework.
 
 ## Features
 
